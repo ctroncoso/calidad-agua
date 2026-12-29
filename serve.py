@@ -8,7 +8,7 @@ Luego abre en el navegador:
     http://localhost:8000
 
 El servidor servirá archivos desde el directorio actual, incluyendo:
-  - prototipo_index.html (el mapa con Leaflet + tabla sincronizada)
+  - index.html (el mapa con Leaflet + tabla sincronizada)
   - datos_mapa.json (cargado dinámicamente por el HTML)
   - datos_mapa.js (opcional, solo si el HTML lo referencia)
 

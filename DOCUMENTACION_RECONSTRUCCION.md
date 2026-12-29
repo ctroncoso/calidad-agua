@@ -12,7 +12,7 @@ Este documento sirve como hoja de ruta para reconstruir los archivos `puntos_geo
 
 ```
 agua-mapa/
-├── prototipo_index.html          # HTML principal (Leaflet, mapa full-page, sidebar, topbar)
+├── index.html          # HTML principal (Leaflet, mapa full-page, sidebar, topbar)
 ├── datos_mapa.json               # Datos dinámicos (cargados por fetch())
 ├── datos_mapa.js                 # Fallback window.MAPA_DATA para file://
 ├── serve.py                      # Servidor local python (puerto 8000)
@@ -267,7 +267,7 @@ python3 integrar_snifa.py
 
 # Servidor local para pruebas
 python3 serve.py
-# Luego: http://localhost:8000/prototipo_index.html
+# Luego: http://localhost:8000/index.html
 ```
 
 ---
@@ -395,7 +395,7 @@ python3 integrar_snifa.py
 ## 13. Notas de Desarrollo
 
 - `make_mapa_html.py` genera `datos_mapa.json` y `datos_mapa.js` (fallback para `file://` CORS)
-- `prototipo_index.html` usa `fetch('datos_mapa.json')` — requiere servidor local para CORS
+- `index.html` usa `fetch('datos_mapa.json')` — requiere servidor local para CORS
 - Los scripts Python están en el workspace y pueden ser reejecutados cuando se tengan los CSV fuente
 - No modificar archivos de configuración sin preguntar al usuario
 - Responder en español de Chile
