@@ -1,0 +1,50 @@
+punto_normalizado,estacion_oficial,cauce,bna_final,bna_tipo,dga_nombre,este_84,norte_84,latitud,longitud,fuente
+rio mapocho en el monte,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Río,05737005-K,original,RIO MAPOCHO EN EL MONTE,316955,6271394,-33.681627,-70.974637,BNA/DGA (calidad agua)
+rio angostura en valdivia paine,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Río,05716001-2,original,RIO ANGOSTURA EN VALDIVIA DE PAINE,325665,6257179,-33.811232,-70.883522,BNA/DGA (calidad agua)
+estero puangue en ruta 78,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Río,05746001-6,original,ESTERO PUANGUE EN RUTA 78,283302,6272931,-33.661443,-71.337058,BNA/DGA (calidad agua)
+rio maipo en puente naltahua,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Río,05717005-0,original,RIO MAIPO EN NALTAHUA,322281,6266194,-33.729406,-70.918252,BNA/DGA (calidad agua)
+rio maipo en las melosas,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Río,05701002-9,original,RIO MAIPO EN LAS MELOSAS,389153,6253617,-33.851919,-70.198212,BNA/DGA (calidad agua)
+rio maipo antes clarillo,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Río,05710009-5,original,RIO MAIPO ANTES DE JUNTA RIO CLARILLO,349206,6276361,-33.641915,-70.626015,BNA/DGA (calidad agua)
+rio maipo en san jose maipo,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Río,05704008-4,original,RIO MAIPO EN SAN JOSE DE MAIPO,374493,6277834,-33.631918,-70.35321,BNA/DGA (calidad agua)
+rio maipo en cabimbao,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Río,05748001-7,original,RIO MAIPO EN CABIMBAO,265651,6260738,-33.767564,-71.530488,BNA/DGA (calidad agua)
+rio san francisco antes estero yerba loca,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Río,05721002-8,original,RIO SAN FRANCISCO ANTES ESTERO YERBA LOCA,371069,6310474,-33.344307871018785,-70.36451608097994,Coordenada usuario (ref. terreno)
+estero yerba loca antes junta rio san francisco,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Río,05721001-k,original,ESTERO YERBA LOCA ANTES JUNTA SAN FRANCISCO,373072,6309689,-33.34451,-70.364016,BNA/DGA (calidad agua)
+rio molina antes junta rio san francisco,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Río,05720001-4,original,RIO MOLINA ANTES JUNTA SAN FRANCISCO,370094,6306419,-33.373641,-70.396482,BNA/DGA (calidad agua)
+estero del arrayan en montosa,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Río,05722001-5,original,ESTERO ARRAYAN EN LA MONTOSA,364171,6311298,-33.328915,-70.459402,BNA/DGA (calidad agua)
+estero manzanito en puente manzanito,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Río,05721018-4,original,ESTERO MANZANITO EN PUENTE MANZANITO,376334,6309743,-33.344403,-70.328963,BNA/DGA (calidad agua)
+rio mapocho en los almendros,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Río,05722002-3,original,RIO MAPOCHO EN LOS ALMENDROS,365020,6306679,-33.370671,-70.450973,BNA/DGA (calidad agua)
+estero lampa antes junta rio mapocho,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Río,05736001-1,original,ESTERO LAMPA ANTES  RIO MAPOCHO (CA),329377,6298739,-33.437183,-70.835471,BNA/DGA (calidad agua)
+estero puangue antes curacavi,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Río,05742002-2,original,,,,,,SIN BNA - requiere geocodificación
+rio mapocho despues junta con estero colina,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Río,05730058-2,original,RIO MAPOCHO DESPUES DE JUNTA E.COLINA,330742,6297993,-33.444124,-70.820934,BNA/DGA (calidad agua)
+rio volcan antes rio maipo,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Río,05702006-7,original,RIO VOLCAN ANTES RIO MAIPO (CA),312961,6346506,-33.003848,-71.002139,BNA/DGA (calidad agua)
+rio antes junta rio maipo,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Río,05703003-8,original,RIO YESO ANTES JUNTA RIO MAIPO,387633,6260438,-33.790253,-70.21377,BNA/DGA (calidad agua)
+canal colina en compuerta vargas,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Río,05735002-4,original,CANAL COLINA EN COMPUERTA VARGAS,344401,6328569,-33.170519,-70.668782,BNA/DGA (calidad agua)
+rio angostura aguas arriba puente champa,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Río,05715006-8,original,RIO ANGOSTURA AGUAS ARRIBA PUENTE CHAMPA,336834,6252833,-33.852194,-70.763708,BNA/DGA (calidad agua)
+rio clarillo antes junta rio maipo,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Río,05711001-5,original,RIO CLARILLO ANTES JUNTA RIO MAIPO,348881,6275771,-33.647188,-70.629619,BNA/DGA (calidad agua)
+rio maipo antes canal san carlos,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Río,05710011-7,original,RIO MAIPO ANTES DE CANAL SAN CARLOS,362017,6282100,-33.591909,-70.487027,BNA/DGA (calidad agua)
+rio mapocho desp junta con estero hualtatas,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Río,05730060-4,original,RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,358175,6306722,-33.369401,-70.524525,BNA/DGA (calidad agua)
+rio mapocho despues junta con zanjon aguada,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Río,05737020-3,original,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,328530,6282947,-33.579412,-70.847602,BNA/DGA (calidad agua)
+rio olivares antes junta rio colorado,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Río,05706001-8,original,RIO OLIVARES ANTES JUNTA RIO COLORADO,394343,6293240,-33.495147,-70.137406,BNA/DGA (calidad agua)
+rio colorado antes junta rio maipo,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Río,05707002-1,original,RIO COLORADO ANTES JUNTA RIO MAIPO,372847,6282122,-33.593058,-70.370341,BNA/DGA (calidad agua)
+rio maipo despues estero manzanito,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Río,05704012-2,original,RIO MAIPO DESPUES DE ESTERO MANZANITO,379954,6266291,-33.736633,-70.295905,BNA/DGA (calidad agua)
+rio clarillo entre quebrada encanado quebrada tinaja,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Río,05711005-8,original,RIO CLARILLO ENTRE QDA ENCANADO Y QDA LA TINAJA,363643,6267489,-33.723858,-70.471751,BNA/DGA (calidad agua)
+rio san francisco en .,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Río,05721002-8,asignado_explicito,RIO SAN FRANCISCO ANTES ESTERO YERBA LOCA,371069,6310474,-33.337193,-70.385424,BNA/DGA (calidad agua)
+"estero plomito dolores, afluente rio san francisco, aguas arriba del derrame","P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Canal,99026-0,ficticio_bidon,,,,,,BNA ficticio (sin coordenadas)
+confluencia estero disputada aguas abajo del derrame,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Canal,99012-0,ficticio_bidon,,,,,,BNA ficticio (sin coordenadas)
+confluencia disputada,P1- Confluencia La Disputada,Canal,99012-0,asignado_explicito,,,,,,BNA ficticio (sin coordenadas)
+canal las mercedes,P1 Canal Las Mercedes (Bidón 1),Canal,99001-0,ficticio_bidon,,,,-33.47184,-71.26432,GeoNames
+canal esperanza alto,P3 Canal Esperanza Alto (Bidón 3),Canal,99003-0,ficticio_bidon,,,,-33.58333,-70.91667,GeoNames/OSM
+canal esperanza bajo,P4 Canal Esperanza Bajo (Bidón 4),Canal,99004-0,ficticio_bidon,,,,-33.58333,-70.91667,GeoNames/OSM
+canal bombilla,P5 Canal Bombilla (Bidón 5),Canal,99005-0,ficticio_bidon,,,,-33.59749,-70.80906,Punto 1 plano JVTRM (georreferenciado)
+canal tuc castillo santa cruz,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Canal,99006-0,ficticio_bidon,,,,,,BNA ficticio (sin coordenadas)
+canal chinihue,P1- Canal Chinihue (Bidón 9),Canal,99009-0,ficticio_bidon,,,,,,BNA ficticio (sin coordenadas)
+canal manresa,P2-Canal Manresa (Bidón 99),Canal,99099-0,ficticio_bidon,,,,,,BNA ficticio (sin coordenadas)
+canal san jose,P3- Canal San José (Bidón 16),Canal,99016-0,ficticio_bidon,,,,-33.61667,-71.25,GeoNames
+canal lo aguirre,P4- Canal Lo Aguirre (Bidón 5),Canal,99005-0,ficticio_bidon,,,,,,BNA ficticio (sin coordenadas)
+canal paico,P5- Canal Paico (Bidón 2),Canal,99002-0,ficticio_bidon,,,,-33.66667,-71.11667,GeoNames
+canal san miguel,P6- Canal San Miguel (Bidón 10),Canal,99010-0,ficticio_bidon,,,,,,BNA ficticio (sin coordenadas)
+canal romero,P7 - Canal Romero (Bidón 18),Canal,99018-0,ficticio_bidon,,,,,,BNA ficticio (sin coordenadas)
+estero plomito,P1 Estero Plomito,Río,,sin_asignar,,,,,,SIN BNA - requiere geocodificación
+estero dolores,P2 Estero Dolores,Río,,sin_asignar,,,,,,SIN BNA - requiere geocodificación
+plomito/dolores,P3 Plomito/Dolores,Río,,sin_asignar,,,,-33.16474,-70.33203,Coordenada usuario (ref. terreno)
+confluencia/ disputada,P4 Confluencia/ La Disputada,Canal,99012-0,asignado_explicito,,,,,,BNA ficticio (sin coordenadas)

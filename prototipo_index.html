@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prototipo: Mapa calidad de agua SNIAQA + SNIFA (full-page + detalle)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; overflow: hidden; }
+
+    /* Mapa full-page */
+    #map { position: absolute; top: 60px; left: 0; right: 0; bottom: 0; z-index: 1; }
+
+    /* Topbar fija arriba */
+    .topbar { position: absolute; top: 0; left: 0; right: 0; height: 60px; z-index: 1000; background: #fff; border-bottom: 1px solid #ddd; display: flex; align-items: center; padding: 0 16px; gap: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .topbar .title { font-weight: 700; font-size: 1.05rem; color: #1a1a1a; letter-spacing: -0.2px; }
+    .sep { width: 1px; height: 26px; background: #ddd; }
+    .filter { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: #444; }
+    .filter label { font-weight: 700; white-space: nowrap; color: #333; }
+    .filter input[type="text"] { padding: 5px 9px; border: 1px solid #ccc; border-radius: 5px; font-size: 0.85rem; width: 190px; background: #fff; }
+    .filter input[type="range"] { width: 150px; accent-color: #1e90ff; }
+    .filter .val { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.8rem; min-width: 42px; color: #1e90ff; font-weight: 700; }
+
+    /* Sidebar izquierda colapsable (sliding) */
+    .sidebar-wrap { position: absolute; top: 60px; bottom: 0; left: 0; width: 300px; z-index: 900; background: #fafafa; border-right: 1px solid #ddd; display: flex; flex-direction: column; transition: transform 0.22s ease, width 0.22s ease; transform: translateX(0); }
+    .sidebar-wrap.collapsed { width: 44px; transform: translateX(-256px); }
+    .sidebar-toggle { position: absolute; top: 10px; right: -34px; width: 34px; height: 34px; background: #fff; border: 1px solid #ddd; border-left: none; border-radius: 0 7px 7px 0; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; line-height: 1; box-shadow: 2px 2px 6px rgba(0,0,0,0.12); color: #555; }
+    .sidebar-wrap.collapsed .sidebar-toggle { right: 0; border-radius: 0 7px 7px 0; }
+    .sidebar-header { flex: 0 0 40px; padding: 0 12px; border-bottom: 1px solid #ddd; display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 0.85rem; color: #222; }
+    .sidebar-count { font-size: 0.72rem; font-weight: 400; color: #777; padding: 2px 8px; background: #e8e8e8; border-radius: 10px; }
+    #point-list { overflow-y: auto; flex: 1; padding: 4px 0; }
+    .point-item { padding: 7px 12px; border-bottom: 1px solid #eee; cursor: pointer; font-size: 0.82rem; display: flex; align-items: center; gap: 8px; transition: background 0.1s; user-select: none; }
+    .point-item:last-child { border-bottom: none; }
+    .point-item:hover { background: #f2f2f2; }
+    .point-item.active { background: #e3f0fb; border-left: 4px solid #1e90ff; padding-left: 8px; font-weight: 600; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .dot.snifa { background: #e63946; }
+    .dot.sniaqa { background: #1e90ff; }
+    .point-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .point-date { font-size: 0.72rem; color: #888; white-space: nowrap; margin-left: 6px; }
+
+    /* Panel derecho de detalle (sliding) */
+    .detail-wrap { position: absolute; top: 60px; right: 0; bottom: 0; width: 430px; z-index: 850; background: #fff; border-left: 1px solid #ddd; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.24s ease; box-shadow: -3px 0 10px rgba(0,0,0,0.12); }
+    .detail-wrap.open { transform: translateX(0); }
+    .detail-header { flex: 0 0 44px; padding: 0 14px; border-bottom: 1px solid #ddd; display: flex; align-items: center; justify-content: space-between; }
+    .detail-title { font-weight: 700; font-size: 0.9rem; color: #222; }
+    .detail-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #888; line-height: 1; padding: 0 4px; }
+    .detail-close:hover { color: #222; }
+    .detail-body { overflow-y: auto; flex: 1; padding: 14px; }
+    .detail-meta { font-size: 0.76rem; color: #555; margin-bottom: 10px; line-height: 1.5; }
+    .detail-meta .row { margin-bottom: 3px; }
+    .detail-meta b { color: #222; }
+    .detail-chart-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .detail-chart-head label { font-weight: 700; font-size: 0.78rem; color: #333; white-space: nowrap; }
+    .detail-chart-head select { font-size: 0.82rem; padding: 4px 8px; border: 1px solid #ccc; border-radius: 5px; flex: 1; background: #fff; }
+    .chartbox { min-height: 230px; margin-bottom: 8px; }
+    .chart-note { font-size: 0.72rem; color: #666; line-height: 1.4; }
+    .no-data { color: #999; font-style: italic; padding: 14px 0; text-align: center; }
+    .hidden { display: none !important; }
+
+    /* Toggle de escala global/local */
+    .scale-toggle { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: #444; }
+    .scale-toggle label { font-weight: 700; white-space: nowrap; color: #333; }
+    .scale-toggle input[type="checkbox"] { accent-color: #1e90ff; }
+    .scale-toggle .val { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.8rem; min-width: 42px; color: #1e90ff; font-weight: 700; }
+
+    .leaflet-popup-content { font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <div class="topbar">
+    <div class="title">🗺️ Calidad de agua — Los Bronces (SNIAQA + SNIFA)</div>
+    <div class="sep"></div>
+    <div class="filter">
+      <label for="filter-nombre">Nombre:</label>
+      <input type="text" id="filter-nombre" placeholder="Buscar punto…">
+    </div>
+    <div class="sep"></div>
+    <div class="filter">
+      <label>Fecha (rango):</label>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <input type="range" id="filter-fecha-min">
+        <input type="range" id="filter-fecha-max">
+      </div>
+      <span id="filter-fecha-val" class="val">—</span>
+    </div>
+    <div class="sep"></div>
+    <div class="scale-toggle">
+      <label for="toggle-escala-global">Escala:</label>
+      <input type="checkbox" id="toggle-escala-global">
+      <span id="escala-global-val" class="val">Local</span>
+    </div>
+  </div>
+
+  <div class="sidebar-wrap" id="sidebar">
+    <div class="sidebar-toggle" id="sidebar-toggle">◀</div>
+    <div class="sidebar-header">
+      <span>Puntos</span>
+      <span id="sidebar-count" class="sidebar-count">0</span>
+    </div>
+    <div id="point-list"></div>
+  </div>
+
+  <div class="detail-wrap" id="detail">
+    <div class="detail-header">
+      <span class="detail-title" id="detail-title">Punto</span>
+      <button class="detail-close" id="detail-close">&times;</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-meta" id="detail-meta"></div>
+      <div class="detail-chart-head">
+        <label>Parámetro:</label>
+        <select id="detail-param"></select>
+      </div>
+      <div class="chartbox" id="chartbox"></div>
+      <div class="chart-note" id="chart-note"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    // ---------- Utilidades ----------
+    function esc(s) {
+      return String(s === null || s === undefined ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function parseVal(x) {
+      if (x === null || x === undefined) return null;
+      if (typeof x === 'number') return { v: x, nd: false };
+      var s = String(x).trim();
+      if (s.charAt(0) === '<') {
+        var n = parseFloat(s.slice(1));
+        return isNaN(n) ? null : { v: n, nd: true };
+      }
+      var f = parseFloat(s);
+      return isNaN(f) ? null : { v: f, nd: false };
+    }
+    function fmtNum(x) {
+      if (x === 0) return '0';
+      var a = Math.abs(x);
+      if (a >= 100) return String(Math.round(x));
+      if (a >= 1) return String(+x.toFixed(2));
+      if (a >= 0.01) return String(+x.toFixed(3));
+      if (a >= 0.001) return String(+x.toFixed(4));
+      return x.toExponential(1);
+    }
+    function pad2(n) { return (n < 10 ? '0' : '') + n; }
+    function fmtDate(iso) { var p = iso.split('-'); return p[2] + '-' + p[1] + '-' + p[0].slice(2); }
+    function fmtDateFull(iso) { var p = iso.split('-'); return p[2] + '-' + p[1] + '-' + p[0]; }
+    function niceScale(min, max, maxTicks) {
+      if (!isFinite(min) || !isFinite(max)) return { min: 0, max: 1, ticks: [0, 1] };
+      if (min === max) { var p = Math.abs(min) * 0.15 || 1; min -= p; max += p; }
+      var range = max - min;
+      var rough = range / Math.max(1, maxTicks - 1);
+      var mag = Math.pow(10, Math.floor(Math.log(rough) / Math.LN10));
+      var norm = rough / mag;
+      var step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10) * mag;
+      var nmin = Math.floor(min / step) * step;
+      var nmax = Math.ceil(max / step) * step;
+      var count = Math.round((nmax - nmin) / step);
+      if (count < 1) count = 1;
+      if (count > 8) { step *= 2; nmin = Math.floor(min / step) * step; nmax = Math.ceil(max / step) * step; count = Math.round((nmax - nmin) / step); }
+      var ticks = [];
+      for (var i = 0; i <= count; i++) ticks.push(+(nmin + i * step).toPrecision(12));
+      return { min: nmin, max: nmax, ticks: ticks };
+    }
+
+    // ---------- Gráfico SVG (estilo mapa_puntos_muestreo.html) ----------
+    function drawChart(box, pdata, key, params, yMin, yMax, fechasFijas) {
+      var meta = params[key] || { label: key, unit: '' };
+      var series = [];
+      var fechasOrigen = fechasFijas || pdata.d;
+      var vMap = {};
+      if (pdata.v && pdata.v[key]) {
+        for (var i = 0; i < pdata.d.length; i++) {
+          vMap[pdata.d[i]] = pdata.v[key][i];
+        }
+      }
+      fechasOrigen.forEach(function (iso) {
+        var raw = vMap[iso];
+        var pv = parseVal(raw);
+        if (pv) series.push({ iso: iso, t: Date.parse(iso + 'T00:00:00'), v: pv.v, nd: pv.nd });
+      });
+      if (!series.length) { box.innerHTML = '<div class="no-data">Sin mediciones para este parámetro.</div>'; return; }
+      series.sort(function (a, b) { return a.t - b.t; });
+
+      var W = 400, H = 220, L = 46, R = 14, T = 20, B = 34;
+      var pw = W - L - R, ph = H - T - B;
+      var values = series.map(function (s) { return s.v; });
+      var vmin = yMin != null ? yMin : Math.min.apply(null, values);
+      var vmax = yMax != null ? yMax : Math.max.apply(null, values);
+      var sc = niceScale(vmin, vmax, 4);
+      function y(v) { return T + (sc.max - v) / (sc.max - sc.min) * ph; }
+      var n = series.length;
+      // Posicionar X por índice dentro de fechasFijas (o por índice de serie si no hay fechas fijas)
+      var nFechas = fechasFijas ? fechasFijas.length : n;
+      function x(i) {
+        if (fechasFijas) {
+          var pos = fechasFijas.indexOf(series[i].iso);
+          if (pos === -1) pos = 0;
+          return nFechas === 1 ? L + pw / 2 : L + (pos / Math.max(1, nFechas - 1)) * pw;
+        } else {
+          return n === 1 ? L + pw / 2 : L + i / (n - 1) * pw;
+        }
+      }
+
+      var out = [];
+      out.push('<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gráfico de ' + esc(meta.label) + '">');
+      sc.ticks.forEach(function (tk) {
+        var yy = y(tk);
+        out.push('<line x1="' + L + '" y1="' + yy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + yy.toFixed(1) + '" stroke="#e3e7ec" stroke-width="1"/>');
+        out.push('<text x="' + (L - 6) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#667">' + fmtNum(tk) + '</text>');
+      });
+      out.push('<line x1="' + L + '" y1="' + (T + ph) + '" x2="' + (W - R) + '" y2="' + (T + ph) + '" stroke="#9aa5b1" stroke-width="1"/>');
+      out.push('<text x="' + L + '" y="12" font-size="10" fill="#557">' + esc(meta.unit || '') + '</text>');
+      var tickIdx = [];
+      if (n <= 6) { for (var a = 0; a < n; a++) tickIdx.push(a); }
+      else { tickIdx = [0, Math.round((n - 1) / 3), Math.round(2 * (n - 1) / 3), n - 1]; }
+      tickIdx.forEach(function (ix) {
+        var s = series[ix], xx = x(ix);
+        var anchor = (n > 1 && ix === 0) ? 'start' : ((n > 1 && ix === n - 1) ? 'end' : 'middle');
+        out.push('<line x1="' + xx.toFixed(1) + '" y1="' + (T + ph) + '" x2="' + xx.toFixed(1) + '" y2="' + (T + ph + 4) + '" stroke="#9aa5b1"/>');
+        out.push('<text x="' + xx.toFixed(1) + '" y="' + (T + ph + 17) + '" text-anchor="' + anchor + '" font-size="10" fill="#667">' + fmtDate(s.iso) + '</text>');
+      });
+      if (n > 1) {
+        var pp = series.map(function (s, i) { return x(i).toFixed(1) + ',' + y(s.v).toFixed(1); }).join(' ');
+        out.push('<polyline points="' + pp + '" fill="none" stroke="#1565c0" stroke-width="2" stroke-linejoin="round"/>');
+      }
+      series.forEach(function (s, i) {
+        var xx = x(i), yy = y(s.v);
+        var tip = fmtDateFull(s.iso) + ': ' + (s.nd ? '&lt; ' : '') + fmtNum(s.v) + ' ' + esc(meta.unit || '') + (s.nd ? ' (no detectado)' : '');
+        out.push('<circle cx="' + xx.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="' + (s.nd ? 3.6 : 4.2) + '" fill="' + (s.nd ? '#ffffff' : '#1565c0') + '" stroke="#1565c0" stroke-width="1.8"><title>' + tip + '</title></circle>');
+      });
+      var anyND = series.some(function (s) { return s.nd; });
+      if (anyND) {
+        out.push('<text x="' + L + '" y="' + (H - 4) + '" text-anchor="start" font-size="9" fill="#667">○ no detectado (&lt; límite)</text>');
+      }
+      out.push('</svg>');
+      box.innerHTML = out.join('');
+    }
+
+    // ---------- Carga de datos ----------
+    var DATA, allPoints = [], markers = {}, currentPoint = null, currentParam = null, escalaGlobal = false, globalMinMax = {}, selectedIndex = -1, listItems = [], map, layerGroup;
+
+    fetch('datos_mapa.json')
+      .then(r => r.json())
+      .then(data => {
+        DATA = data;
+        var params = data.params || {};
+        var groups = data.groups || [];
+        var points = data.points || {};
+        var geojson = data.geojson || { type: 'FeatureCollection', features: [] };
+
+        // Índice de features por nombre de punto (para lat/lon/cauce/bna/fuente)
+        var featByPunto = {};
+        (geojson.features || []).forEach(function (f) {
+          if (!f.properties) return;
+          var nm = f.properties.punto || f.properties.nombre;
+          if (nm) featByPunto[nm] = f.properties;
+        });
+
+        // Construir lista unificada de puntos (SNIAQA + SNIFA)
+        allPoints = [];
+        Object.keys(points).forEach(function (nombre) {
+          var pdata = points[nombre];
+          var fp = featByPunto[nombre] || {};
+          var lat = fp.latitud !== undefined ? fp.latitud : (pdata.properties && pdata.properties.lat);
+          var lon = fp.longitud !== undefined ? fp.longitud : (pdata.properties && pdata.properties.lon);
+          if (lat === undefined || lon === undefined) return;
+          allPoints.push({
+            nombre: nombre,
+            lat: lat, lon: lon,
+            fuente: fp.fuente || (pdata.properties && pdata.properties.fuente) || 'SNIAQA',
+            cauce: fp.cauce || '',
+            bna: fp.bna || '',
+            bna_tipo: fp.bna_tipo || '',
+            color: fp.color || (fp.fuente && fp.fuente.startsWith('SNIFA') ? '#e63946' : '#1e90ff'),
+            pdata: pdata
+          });
+        });
+
+        // Calcular min/max globales por parámetro (para escala global)
+        var params = data.params || {};
+        Object.keys(params).forEach(function (k) {
+          var gmin = Infinity, gmax = -Infinity;
+          allPoints.forEach(function (pt) {
+            var v = pt.pdata && pt.pdata.v && pt.pdata.v[k];
+            if (v) {
+              for (var i = 0; i < v.length; i++) {
+                if (v[i] != null) {
+                  if (v[i] < gmin) gmin = v[i];
+                  if (v[i] > gmax) gmax = v[i];
+                }
+              }
+            }
+          });
+          if (gmin !== Infinity) {
+            globalMinMax[k] = { min: gmin, max: gmax };
+          }
+        });
+
+        // Mapa
+        map = L.map('map').setView(data.meta.center, 8);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+        layerGroup = L.layerGroup().addTo(map);
+
+        // Fechas para slider (min y max global)
+        var allDates = [];
+        allPoints.forEach(function (pt) { if (pt.pdata && pt.pdata.d) pt.pdata.d.forEach(function (d) { allDates.push(d); }); });
+        allDates.sort();
+        var dateMin = allDates[0] || '2026-01-01';
+        var dateMax = allDates[allDates.length - 1] || '2026-12-31';
+
+        // Slider de fecha
+        var slMin = document.getElementById('filter-fecha-min');
+        var slMax = document.getElementById('filter-fecha-max');
+        var span = document.getElementById('filter-fecha-val');
+        // Convertir fechas a índice numérico para el slider
+        var uniqDates = allDates.filter(function (d, i, a) { return a.indexOf(d) === i; });
+        slMin.min = 0; slMin.max = uniqDates.length - 1; slMin.value = 0;
+        slMax.min = 0; slMax.max = uniqDates.length - 1; slMax.value = uniqDates.length - 1;
+        function updateFechaLabel() {
+          span.textContent = uniqDates[slMin.value] + ' → ' + uniqDates[slMax.value];
+        }
+        updateFechaLabel();
+        slMin.addEventListener('input', function () { updateFechaLabel(); render(); });
+        slMax.addEventListener('input', function () { updateFechaLabel(); render(); });
+
+        // Filtro nombre
+        var inpNom = document.getElementById('filter-nombre');
+        inpNom.addEventListener('input', render);
+
+        // Toggle escala global/local
+        var toggleEscala = document.getElementById('toggle-escala-global');
+        var spanEscala = document.getElementById('escala-global-val');
+        toggleEscala.addEventListener('change', function () {
+          escalaGlobal = toggleEscala.checked;
+          spanEscala.textContent = escalaGlobal ? 'Global' : 'Local';
+          if (currentPoint) {
+            // Redibujar gráfico con la nueva escala seleccionando de nuevo el punto
+            selectPoint(currentPoint.nombre);
+          }
+        });
+
+        // Navegación por teclado en la lista de puntos (UP/DOWN)
+        window.addEventListener('keydown', function (e) {
+          if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+          if (listItems.length === 0) return;
+          e.preventDefault();
+          if (e.key === 'ArrowDown') {
+            selectedIndex = Math.min(selectedIndex + 1, listItems.length - 1);
+          } else {
+            selectedIndex = Math.max(selectedIndex - 1, 0);
+          }
+          var nombre = listItems[selectedIndex].dataset.nombre;
+          selectPoint(nombre);
+        });
+
+        // ---------- Render ----------
+        function render() {
+          var nom = inpNom.value.toLowerCase();
+          var dMin = uniqDates[slMin.value];
+          var dMax = uniqDates[slMax.value];
+
+          var listEl = document.getElementById('point-list');
+          listEl.innerHTML = '';
+          listItems = [];
+          selectedIndex = -1;
+
+          // Limpiar marcadores
+          layerGroup.clearLayers();
+          markers = {};
+
+          var shown = 0;
+          allPoints.forEach(function (pt) {
+            // Filtro por nombre
+            if (nom && pt.nombre.toLowerCase().indexOf(nom) === -1) return;
+            // Filtro por fecha: mostrar si tiene al menos una medición en el rango
+            var enRango = false;
+            if (pt.pdata && pt.pdata.d) {
+              for (var i = 0; i < pt.pdata.d.length; i++) {
+                if (pt.pdata.d[i] >= dMin && pt.pdata.d[i] <= dMax) { enRango = true; break; }
+              }
+            }
+            if (!enRango) return;
+
+            shown++;
+
+            // Marcador en mapa
+            var isSnifa = pt.fuente && pt.fuente.startsWith('SNIFA');
+            var marker = L.circleMarker([pt.lat, pt.lon], {
+              radius: 5,
+              color: pt.color,
+              fillColor: pt.color,
+              fillOpacity: 0.85,
+              weight: 1
+            });
+            var popup = '<b>' + esc(pt.nombre) + '</b><br/>Fuente: ' + esc(pt.fuente) + '<br/>Lat: ' + pt.lat.toFixed(5) + ' Lon: ' + pt.lon.toFixed(5);
+            marker.bindPopup(popup);
+            marker.addTo(layerGroup);
+            markers[pt.nombre] = marker;
+            marker.on('click', function () { selectPoint(pt.nombre); });
+
+            // Fila en lista lateral
+            var li = document.createElement('div');
+            li.className = 'point-item';
+            li.dataset.nombre = pt.nombre;
+            li.innerHTML =
+              '<span class="dot ' + (isSnifa ? 'snifa' : 'sniaqa') + '"></span>' +
+              '<span class="point-name">' + esc(pt.nombre) + '</span>' +
+              '<span class="point-date">' + (pt.pdata && pt.pdata.d && pt.pdata.d.length ? pt.pdata.d[pt.pdata.d.length - 1] : '–') + '</span>';
+            li.addEventListener('click', function () {
+              selectPoint(pt.nombre);
+            });
+            listEl.appendChild(li);
+            listItems.push(li);
+
+            // Si este es el punto actual, marcarlo como activo y guardar su índice
+            if (currentPoint && pt.nombre === currentPoint.nombre) {
+              selectedIndex = listItems.length - 1;
+              li.classList.add('active');
+            }
+          });
+
+          document.getElementById('sidebar-count').textContent = shown;
+          if (shown > 0) {
+            var fg = L.featureGroup(Object.values(markers));
+            map.fitBounds(fg.getBounds().pad(0.2));
+          }
+        }
+
+        // ---------- Seleccionar punto (abrir panel detalle con gráfico) ----------
+        window.selectPoint = function (nombre) {
+          try {
+          var pt = allPoints.find(function (p) { return p.nombre === nombre; });
+          if (!pt) return;
+          currentPoint = pt;
+
+          // Resaltar fila
+          document.querySelectorAll('.point-item').forEach(function (el) { el.classList.remove('active'); });
+          var active = document.querySelector('.point-item[data-nombre="' + escAttr(nombre) + '"]');
+          if (active) {
+            active.classList.add('active');
+            active.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          // Actualizar índice para navegación por teclado
+          selectedIndex = listItems.indexOf(active);
+
+          // Centrar mapa
+          map.setView([pt.lat, pt.lon], 14);
+          if (markers[nombre]) markers[nombre].openPopup();
+
+          // Llenar panel detalle
+          document.getElementById('detail-title').textContent = pt.nombre;
+          var metaHtml =
+            '<div class="row"><b>Punto:</b> ' + esc(pt.nombre) + '</div>' +
+            '<div class="row"><b>Fuente:</b> ' + esc(pt.fuente) + '</div>' +
+            '<div class="row"><b>Cauce:</b> ' + esc(pt.cauce || '—') + '</div>' +
+            '<div class="row"><b>BNA:</b> ' + esc(pt.bna || '—') + '</div>' +
+            '<div class="row"><b>Lat / Lon:</b> ' + pt.lat.toFixed(6) + ' / ' + pt.lon.toFixed(6) + '</div>' +
+            '<div class="row"><b>Fechas de muestreo:</b> ' + (pt.pdata && pt.pdata.d ? pt.pdata.d.length : 0) + '</div>';
+          document.getElementById('detail-meta').innerHTML = metaHtml;
+
+          // Listbox de parámetros (agrupado como mapa_puntos_muestreo.html)
+          var sel = document.getElementById('detail-param');
+          sel.innerHTML = '';
+          var firstKey = null;
+          var pdata = pt.pdata || {};
+          groups.forEach(function (g) {
+            var opts = '';
+            g.keys.forEach(function (k) {
+              if (pdata.v && pdata.v[k]) {
+                if (!firstKey) firstKey = k;
+                opts += '<option value="' + k + '">' + esc((params[k] && params[k].label) || k) + '</option>';
+              }
+            });
+            if (opts) sel.innerHTML += '<optgroup label="' + esc(g.label) + '">' + opts + '</optgroup>';
+          });
+
+          var box = document.getElementById('chartbox');
+          var note = document.getElementById('chart-note');
+          function updateChart() {
+            var k = sel.value;
+            if (!k) { box.innerHTML = ''; note.textContent = ''; return; }
+            var yMin = null, yMax = null, fechasFijas = null;
+            if (escalaGlobal && globalMinMax[k]) {
+              yMin = globalMinMax[k].min;
+              yMax = globalMinMax[k].max;
+              // Usar el rango de fechas del slider como eje X
+              var iMin = parseInt(slMin.value, 10);
+              var iMax = parseInt(slMax.value, 10);
+              fechasFijas = uniqDates.slice(iMin, iMax + 1);
+            }
+            drawChart(box, pdata, k, params, yMin, yMax, fechasFijas);
+            var arr = pdata.v[k] || [];
+            var cnt = 0, first = null, last = null;
+            var fechasAUsar = fechasFijas || pdata.d;
+            for (var i = 0; i < fechasAUsar.length; i++) {
+              var raw = arr[pdata.d.indexOf(fechasAUsar[i])];
+              if (parseVal(raw)) { cnt++; if (!first) first = fechasAUsar[i]; last = fechasAUsar[i]; }
+            }
+            var txt = cnt + (cnt === 1 ? ' medición' : ' mediciones');
+            if (cnt > 1) txt += ' · ' + fmtDate(first) + ' → ' + fmtDate(last);
+            var escalaTxt = escalaGlobal ? ' · escala global' : ' · escala local';
+            note.textContent = txt + escalaTxt + ' · fuente: reportes diarios SMA/SNIAQA';
+          }
+          // Mantener el parámetro seleccionado si existe en el nuevo punto
+          var paramExists = false;
+          for (var oi = 0; oi < sel.options.length; oi++) {
+            if (sel.options[oi].value === currentParam) { paramExists = true; break; }
+          }
+          if (currentParam && paramExists) {
+            sel.value = currentParam;
+          } else {
+            sel.value = firstKey || '';
+            currentParam = sel.value;
+          }
+          sel.onchange = function () { currentParam = sel.value; updateChart(); };
+          updateChart();
+
+          // Abrir panel
+          document.getElementById('detail').classList.add('open');
+          } catch (e) {
+            console.error('Error en selectPoint:', e);
+          }
+        };
+
+        // Cerrar panel
+        document.getElementById('detail-close').addEventListener('click', function () {
+          document.getElementById('detail').classList.remove('open');
+          currentPoint = null;
+        });
+
+        // Sidebar colapsable
+        var sidebar = document.getElementById('sidebar');
+        var toggle = document.getElementById('sidebar-toggle');
+        var collapsed = false;
+        toggle.addEventListener('click', function () {
+          collapsed = !collapsed;
+          sidebar.classList.toggle('collapsed', collapsed);
+          toggle.textContent = collapsed ? '▶' : '◀';
+        });
+
+        render();
+      })
+      .catch(function (err) { console.error('Error cargando datos_mapa.json:', err); });
+
+    function escAttr(s) { return String(s).replace(/"/g, '&quot;'); }
+  </script>
+</body>
+</html>
