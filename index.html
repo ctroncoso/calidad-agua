@@ -37,6 +37,7 @@
     .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
     .dot.snifa { background: #e63946; }
     .dot.sniaqa { background: #1e90ff; }
+    .dot.pendiente { background: #000000; }
     .point-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .point-date { font-size: 0.72rem; color: #888; white-space: nowrap; margin-left: 6px; }
 
@@ -277,7 +278,7 @@
             cauce: fp.cauce || '',
             bna: fp.bna || '',
             bna_tipo: fp.bna_tipo || '',
-            color: fp.color || (fp.fuente && fp.fuente.startsWith('SNIFA') ? '#e63946' : '#1e90ff'),
+            color: fp.color || ((fp.fuente || '').startsWith('SNIFA') ? '#e63946' : '#1e90ff'),
             pdata: pdata
           });
         });
@@ -411,7 +412,7 @@
             li.className = 'point-item';
             li.dataset.nombre = pt.nombre;
             li.innerHTML =
-              '<span class="dot ' + (isSnifa ? 'snifa' : 'sniaqa') + '"></span>' +
+              '<span class="dot ' + (pt.color === '#000000' ? 'pendiente' : (isSnifa ? 'snifa' : 'sniaqa')) + '"></span>' +
               '<span class="point-name">' + esc(pt.nombre) + '</span>' +
               '<span class="point-date">' + (pt.pdata && pt.pdata.d && pt.pdata.d.length ? pt.pdata.d[pt.pdata.d.length - 1] : '–') + '</span>';
             li.addEventListener('click', function () {
@@ -451,8 +452,8 @@
           // Actualizar índice para navegación por teclado
           selectedIndex = listItems.indexOf(active);
 
-          // Centrar mapa
-          map.setView([pt.lat, pt.lon], 14);
+          // Centrar mapa (solo pan, mantiene zoom actual)
+          map.panTo([pt.lat, pt.lon]);
           if (markers[nombre]) markers[nombre].openPopup();
 
           // Llenar panel detalle

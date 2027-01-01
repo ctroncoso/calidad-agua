@@ -1,0 +1,82 @@
+nombre_actual,nombre_original,bna,cauce,lat,lon,tipo_actual,metodo
+AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,rio angostura aguas arriba puente champa,05715006-8,Río,-33.852194,-70.763708,feature,bna
+"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",rio angostura en valdivia paine,05716001-2,Río,-33.811232,-70.883522,feature,bna
+Agua Neutralizada,Agua Neutralizada,99-112,Canal,-33.17429,-70.33665,feature,exact
+Aguas abajo quebrada Los Piches,Aguas abajo quebrada Los Piches,9-269,Río,-33.21087,-70.34324,feature,exact
+Aguas arriba planta San Enrique,Aguas arriba planta San Enrique,9-268,Río,-33.36263,-70.4735,feature,exact
+CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,rio clarillo entre quebrada encanado quebrada tinaja,05711005-8,Río,-33.723858,-70.471751,feature,bna
+CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,rio clarillo antes junta rio maipo,05711001-5,Río,-33.647188,-70.629619,feature,bna
+COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,rio colorado antes junta rio maipo,05707002-1,Río,-33.593058,-70.370341,feature,bna
+EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,estero del arrayan en montosa,05722001-5,Río,-33.328915,-70.459402,feature,bna
+ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,canal colina en compuerta vargas,05735002-4,Río,-33.170519,-70.668782,feature,bna
+EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,estero yerba loca antes junta rio san francisco,05721001-k,Río,-33.34451,-70.364016,feature,bna
+Estero Dolores antes Estero Plomo,Estero Dolores antes Estero Plomo,9-11,Río,-33.16442,-70.3332,feature,exact
+Estero El Plomo antes Estero Dolores,Estero El Plomo antes Estero Dolores,9-10,Río,-33.16427,-70.33322,feature,exact
+Estero San Francisco En Vertedero 2950,Estero San Francisco En Vertedero 2950,9-9,Río,-33.17853,-70.3367,feature,exact
+Estero San Francisco en Ventana 1 (Entrada Tunel),Estero San Francisco en Ventana 1 (Entrada Tunel),9-16,Río,-33.19804,-70.341,feature,exact
+Estero San Francisco en Ventana 4 (Salida Tunel),Estero San Francisco en Ventana 4 (Salida Tunel),9-18,Río,-33.22723,-70.34627,feature,exact
+FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,rio san francisco antes estero yerba loca,05721002-8,Río,-33.344307871018785,-70.36451608097994,feature,bna
+LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,estero lampa antes junta rio mapocho,05736001-1,Río,-33.437183,-70.835471,feature,bna
+MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,rio maipo despues estero manzanito,05704012-2,Río,-33.736633,-70.295905,feature,bna
+MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,rio maipo antes canal san carlos,05710011-7,Río,-33.591909,-70.487027,feature,bna
+MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,rio maipo en las melosas,05701002-9,Río,-33.851919,-70.198212,feature,bna
+"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",rio maipo en san jose maipo,05704008-4,Río,-33.631918,-70.35321,feature,bna
+"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",rio maipo antes clarillo,05710009-5,Río,-33.641915,-70.626015,feature,bna
+"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",rio maipo en puente naltahua,05717005-0,Río,-33.729406,-70.918252,feature,bna
+"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",rio maipo en cabimbao,05748001-7,Río,-33.767564,-71.530488,feature,bna
+MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,rio molina antes junta rio san francisco,05720001-4,Río,-33.373641,-70.396482,feature,bna
+MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,rio mapocho desp junta con estero hualtatas,05730060-4,Río,-33.369401,-70.524525,feature,bna
+MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,rio mapocho despues junta con estero colina,05730058-2,Río,-33.444124,-70.820934,feature,bna
+MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,rio mapocho despues junta con zanjon aguada,05737020-3,Río,-33.579412,-70.847602,feature,bna
+MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,rio mapocho en los almendros,05722002-3,Río,-33.370671,-70.450973,feature,bna
+MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,rio mapocho en el monte,05737005-K,Río,-33.681627,-70.974637,feature,bna
+MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,estero manzanito en puente manzanito,05721018-4,Río,-33.344403,-70.328963,feature,bna
+OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,rio olivares antes junta rio colorado,05706001-8,Río,-33.495147,-70.137406,feature,bna
+P1 Canal Las Mercedes (Bidón 1),canal las mercedes,99001-0,Canal,-33.47184,-71.26432,feature,bna
+P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),rio san francisco antes estero yerba loca,05721002-8,Río,-33.344307871018785,-70.36451608097994,feature,bna
+P3 Canal Esperanza Alto (Bidón 3),canal esperanza alto,99003-0,Canal,-33.58333,-70.91667,feature,bna
+P3 Plomito/Dolores,plomito/dolores,Sin BNA,Río,-33.4629723,-70.6826093,feature,manual
+P3- Canal San José (Bidón 16),canal san jose,99016-0,Canal,-33.61667,-71.25,feature,bna
+P4 Canal Esperanza Bajo (Bidón 4),canal esperanza bajo,99004-0,Canal,-33.58333,-70.91667,feature,bna
+P5 Canal Bombilla (Bidón 5),canal bombilla,99005-0,Canal,-33.59749,-70.80906,feature,manual
+P5- Canal Paico (Bidón 2),canal paico,99002-0,Canal,-33.66667,-71.11667,feature,bna
+PLS Afluente Planta Neutralización,PLS Afluente Planta Neutralización,99-113,Canal,-33.17652,-70.3358,feature,exact
+"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",estero puangue en ruta 78,05746001-6,Río,-33.661443,-71.337058,feature,bna
+Punto 2 Quebrada Valenzuela,Punto 2 Quebrada Valenzuela,9-702,Río,-33.19272,-70.34118,feature,exact
+Quebrada Los Piches antes Estero San Francisco,Quebrada Los Piches antes Estero San Francisco,9-17,Río,-33.21222,-70.33646,feature,exact
+Quebrada Valenzuela antes Estero San Francisco,Quebrada Valenzuela antes Estero San Francisco,9-13,Río,-33.19251,-70.33735,feature,exact
+RM-LA,RM-LA,9-28,Río,-33.37389,-70.39812,feature,exact
+SF-AYL,SF-AYL,9-22,Río,-33.3409,-70.36411,feature,exact
+SF-FPN,SF-FPN,9-31,Río,-33.1754,-70.3375,feature,sigla_mut
+SF-PMS,SF-PMS,9-87,Río,-33.2492,-70.34492,feature,exact
+SF-VTO,SF-VTO,9-12,Río,-33.18258,-70.33665,feature,exact
+VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,rio volcan antes rio maipo,05702006-7,Río,-33.003848,-71.002139,feature,bna
+Vega Dolores Km 42,Vega Dolores Km 42,9-30,Río,-33.15103,-70.31596,feature,exact
+YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,rio antes junta rio maipo,05703003-8,Río,-33.790253,-70.21377,feature,bna
+YL-ASF,YL-ASF,9-23,Río,-33.34459,-70.36407,feature,exact
+canal chinihue,canal chinihue,99009-0,Canal,-33.3987204,-70.6525524,sin_coord,exact
+canal lo aguirre,canal lo aguirre,99005-0,Canal,-33.4644474,-70.7596537,sin_coord,exact
+canal manresa,canal manresa,99099-0,Canal,-33.7102172,-71.0044938,sin_coord,exact
+canal romero,canal romero,99018-0,Canal,-33.4465638,-70.668477,sin_coord,exact
+canal san miguel,canal san miguel,99010-0,Canal,-33.5915407,-70.6050792,sin_coord,exact
+canal tuc castillo santa cruz,canal tuc castillo santa cruz,99006-0,Canal,-33.5292973,-70.5928191,sin_coord,exact
+confluencia disputada,confluencia disputada,99012-0,Canal,-33.3632933,-70.4902477,sin_coord,exact
+confluencia estero disputada aguas abajo del derrame,confluencia estero disputada aguas abajo del derrame,99012-0,Canal,-33.3632933,-70.4902477,sin_coord,exact
+confluencia/ disputada,confluencia/ disputada,99012-0,Canal,-33.3632933,-70.4902477,sin_coord,exact
+estero dolores,estero dolores,Sin BNA,Río,-33.1764436,-70.3370065,sin_coord,exact
+estero plomito,estero plomito,Sin BNA,Río,,,sin_coord,exact
+"estero plomito dolores, afluente rio san francisco, aguas arriba del derrame","estero plomito dolores, afluente rio san francisco, aguas arriba del derrame",99026-0,Canal,-33.16474,-70.33203,sin_coord,exact
+estero puangue antes curacavi,estero puangue antes curacavi,05742002-2,Río,-33.321281,-71.1334739,sin_coord,exact
+PLS afluente,PLS Afluente Planta Neutralización,99-113,Canal,-33.17652,-70.3358,points,sigla_mut
+Efluente neutralizado,Agua Neutralizada,99-112,Canal,-33.17429,-70.33665,points,sigla_mut
+QV-ASF,Quebrada Valenzuela antes Estero San Francisco,9-13,Río,-33.19251,-70.33735,points,sigla_mut
+SF-V2950,Estero San Francisco En Vertedero 2950,9-9,Río,-33.17853,-70.3367,points,sigla_mut
+EP-AED,Estero El Plomo antes Estero Dolores,9-10,Río,-33.16427,-70.33322,points,sigla_mut
+ED-AEP,Estero Dolores antes Estero Plomo,9-11,Río,-33.16442,-70.3332,points,sigla_mut
+ED-Km42,Vega Dolores Km 42,9-30,Río,-33.15103,-70.31596,points,sigla_mut
+SF-VT1,Estero San Francisco en Ventana 1 (Entrada Tunel),9-16,Río,-33.19804,-70.341,points,sigla_mut
+Q-Los,Quebrada Los Piches antes Estero San Francisco,9-17,Río,-33.21222,-70.33646,points,sigla_mut
+SF-VT4,Estero San Francisco en Ventana 4 (Salida Tunel),9-18,Río,-33.22723,-70.34627,points,sigla_mut
+RM-PSE,Aguas arriba planta San Enrique,9-268,Río,-33.36263,-70.4735,points,sigla_mut
+P2-QV,Punto 2 Quebrada Valenzuela,9-702,Río,-33.19272,-70.34118,points,sigla_mut
+AA-QLP,Aguas abajo quebrada Los Piches,9-269,Río,-33.21087,-70.34324,points,sigla_mut

@@ -1,0 +1,51 @@
+clave_original,clave_canonica,label,unidad,grupo
+ph,ph,pH,a 25 °C,generales
+temperatura,temperatura,Temperatura,°C,generales
+conductividad,conductividad,Conductividad,µS/cm a 25 °C,generales
+od,od,Oxígeno disuelto (mg/L),mg/L,generales
+od-sat,od-sat,Oxígeno disuelto (% Sat),% Sat,generales
+turbiedad,turbiedad,Turbiedad,NTU,generales
+alcalinidad,alcalinidad,Alcalinidad total,mg/L CaCO3,generales
+sdt,sdt,Sólidos disueltos totales (SDT),mg/L,generales
+ca+2,ca+2,Calcio (Ca²⁺),mg/L,iones
+mg+2,mg+2,Magnesio (Mg²⁺),mg/L,iones
+na+,na+,Sodio (Na⁺),mg/L,iones
+k+,k+,Potasio (K⁺),mg/L,iones
+cl-,cl-,Cloruro (Cl⁻),mg/L,iones
+so4,so4,Sulfato (SO₄²⁻),mg/L,iones
+so4-2,so4,Sulfato (SO₄²⁻),mg/L,iones
+n-no3,n-no3,Nitrato como nitrógeno (N-NO₃⁻),mg/L,iones
+n-(no3-),n-no3,Nitrato como nitrógeno (N-NO₃⁻),mg/L,iones
+p-po4,p-po4,Fosfato como fósforo (P-PO₄³⁻),mg/L,iones
+p-po4-3,p-po4,Fosfato como fósforo (P-PO₄³⁻),mg/L,iones
+al,al,Aluminio (Al),mg/L,metales
+al-d,al-d,Aluminio disuelto (Al),mg/L,disueltos
+as,as,Arsénico (As),mg/L,metales
+as-d,as-d,Arsénico disuelto (As),mg/L,disueltos
+as~sm-3120b,as~sm-3120b,Arsénico (As) [SM 3120B],mg/L,metales
+as-d~sm-3120b,as-d~sm-3120b,Arsénico disuelto (As) [SM 3120B],mg/L,disueltos
+b,b,Boro (B),mg/L,metales
+b-d,b-d,Boro disuelto (B),mg/L,disueltos
+cd,cd,Cadmio (Cd),mg/L,metales
+cd-d,cd-d,Cadmio disuelto (Cd),mg/L,disueltos
+co,co,Cobalto (Co),mg/L,metales
+co-d,co-d,Cobalto disuelto (Co),mg/L,disueltos
+cr,cr,Cromo (Cr),mg/L,metales
+cr-d,cr-d,Cromo disuelto (Cr),mg/L,disueltos
+cu,cu,Cobre (Cu),mg/L,metales
+cu-d,cu-d,Cobre disuelto (Cu),mg/L,disueltos
+fe,fe,Hierro (Fe),mg/L,metales
+fe-d,fe-d,Hierro disuelto (Fe),mg/L,disueltos
+mn,mn,Manganeso (Mn),mg/L,metales
+mn-d,mn-d,Manganeso disuelto (Mn),mg/L,disueltos
+mo,mo,Molibdeno (Mo),mg/L,metales
+mo-d,mo-d,Molibdeno disuelto (Mo),mg/L,disueltos
+ni,ni,Níquel (Ni),mg/L,metales
+ni-d,ni-d,Níquel disuelto (Ni),mg/L,disueltos
+pb,pb,Plomo (Pb),mg/L,metales
+pb-d,pb-d,Plomo disuelto (Pb),mg/L,disueltos
+se,se,Selenio (Se),mg/L,metales
+zn,zn,Zinc (Zn),mg/L,metales
+zn-d,zn-d,Zinc disuelto (Zn),mg/L,disueltos
+ag,ag,Plata (Ag),mg/L,metales
+ag-d,ag-d,Plata disuelta (Ag),mg/L,disueltos

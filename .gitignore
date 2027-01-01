@@ -1,0 +1,35 @@
+# Proyecto mapa calidad de agua - agua-mapa/
+# Solo se sube la rama main a GitHub Pages. dev permanece local.
+
+# Ejecución local
+__pycache__/
+*.pyc
+
+# Copias de seguridad y versiones intermedias (no se suben)
+*.bak
+*.bak2
+*.bak3
+*.bak4
+datos_mapa.js
+old/
+
+# Fuentes grandes integradas (solo en local; no se suben a GitHub)
+agua-mapa-sources/data_source/zip/
+agua-mapa-sources/data_source/extracted/
+agua-mapa-sources/data_source/pdfs/
+agua-mapa-sources/data_source/graficos/
+*.pdf
+
+# Intermedios del pipeline (regenerables con scripts/pipeline.py)
+assets/snifa/
+assets/sniaqa/
+assets/csv/_tmp_*
+assets/csv/*.csv
+assets/csv/*.json
+!assets/mapeo_nombres_puntos.csv
+!assets/tabla_conversion_parametros.csv
+!assets/tabla_puntos_coordenadas.csv
+!assets/puntos_georeferenciados_final.csv
+!assets/sniaqa_informes.json
+!assets/datos_mapa_original_commit.json
+tmp/
