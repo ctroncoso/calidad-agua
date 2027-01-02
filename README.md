@@ -84,5 +84,3 @@ El sitio desplegado usa solo `index.html` + `datos_mapa.json`:
 
 - URL: https://ctroncoso.github.io/calidad-agua/
 - Repo: https://github.com/ctroncoso/calidad-agua
-
-La rama `main` es la que se publica; `dev` queda local para el trabajo de desarrollo.
